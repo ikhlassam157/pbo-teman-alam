@@ -1,0 +1,106 @@
+@import url("https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap");
+* {
+    scroll-behavior: smooth;
+    font-family: "Urbanist", sans-serif;
+    font-optical-sizing: auto;
+    box-sizing: border-box;
+}
+body {
+    overflow-x: hidden;
+    background-color: #f4f6f9;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 100%;
+    background-color: #123f36;
+    color: #fff;
+}
+
+.sidebar {
+    width: 300px;
+    min-height: 100vh;
+    flex-shrink: 0; /
+}
+
+.sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    padding: 17px 20px;
+    font-size: 20px;
+    text-align: center;
+    font-weight: 300;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background-color: #f4f6f9;
+    color: #123f36;
+    font-weight: 700;
+}
+
+/* Main content */
+.main-content {
+    flex-grow: 1;
+    min-width: 0;
+}
+.main-content table button{
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    border: none;
+    color: #fff;
+}
+.status button{
+    background-color: transparent;
+}
+.status a:hover,
+.status a.active{
+    background-color: #123f36;
+    border-radius: 5px;
+    color: #fff;
+}
+.status a{
+    text-decoration: none;
+    color: #000;
+    font-weight: 500;
+    padding: 10px 22px;
+    transition: .2s all;
+}
+.search input{
+    width: 100%;
+    border: 2px solid #123f36;
+    padding: 6px 12px;
+    border-radius: 7px;
+}
+.search input:focus {
+    outline: 5px #0f332c;
+    box-shadow: 0px 0px 3px #0f332c;
+}
+.search button{
+    position: absolute;
+    right: 12px;
+    top: 6px;
+    background-color: #123f36;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 12px;
+    border: 0;
+}
+.filter {
+    padding: 8px 22px;
+    font-weight: bold;
+    border: none;
+    background-color: #123f36;
+    color: #fff;
+    border-radius: 7px;
+}
+.filter:hover {
+    background-color: rgb(18, 54, 47);
+    transition: 0.2s all;
+    box-shadow: 0px 0px 3px #0f332c;
+}

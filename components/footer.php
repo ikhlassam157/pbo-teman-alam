@@ -1,0 +1,20 @@
+<footer>
+    <img src="assets/img/logo.png" alt="" width="120" />
+    <div class="nav-footer d-flex gap-5">
+        <a href="#home">Home</a>
+        <a href="#product">Produk</a>
+        <a href="#about">Tentang Kami</a>
+        <a href="#contact">Kontak</a>
+    </div>
+    <div class="bantuan">
+        <h4 class="fw-bold my-5">Bantuan</h4>
+        <div class="email">
+            <i class="bi bi-envelope me-1"></i> temanalam@gmail.com
+        </div>
+        <div class="nohp">
+            <i class="bi bi-telephone me-1"></i> 081546458447
+        </div>
+    </div>
+    <hr style="width: 100%; border: 1px solid #fff" />
+    <p class="m-0">copyright 2026 &copy; Kelompok 10 PBO</p>
+</footer>
