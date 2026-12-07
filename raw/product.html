@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe"
+      crossorigin="anonymous"
+    />
+    <style>
+      button {
+        padding: 8px 35px;
+        font-weight: bold;
+        border: none;
+        background-color: #123f36;
+        border-radius: 5px;
+      }
+      .search input {
+        width: 100%;
+        height: 100%;
+        border-radius: 5px;
+        padding: 0 15px;
+        border: 2px solid #123f36;
+      }
+      .kategori button {
+        padding: 6px 38px;
+        font-size: 13px;
+        font-weight: 500;
+        border: none;
+        background-color: #123f36;
+        border-radius: 20px;
+      }
+      .kategori button.active {
+        color: #123f36;
+        background-color: #fff;
+        font-weight: bold;
+        border: 1px solid #123f36;
+      }
+      .product img {
+        width: 330px;
+        height: 330px;
+        border-radius: 5px;
+      }
+
+      .product-detail {
+        display: none;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        flex-direction: column;
+        padding: 25px 20px;
+        border-radius: 8px;
+        background-color: #fff;
+        color: #000;
+      }
+      .product-detail.show {
+        display: flex;
+      }
+      .product-detail button {
+        padding: 7px;
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <h1>Produk Yang Tersedia</h1>
+          <div
+            class="filter-search my-5 d-flex justify-content-between gap-5 w-100"
+          >
+            <button>FILTER</button>
+            <div class="search w-100">
+              <input type="text" placeholder="Cari produk..." />
+            </div>
+          </div>
+          <div class="kategori my-5 d-flex align-items-center gap-5">
+            <h5 class="m-0">Kategori:</h5>
+            <button class="active">Tas</button>
+            <button>Tas</button>
+            <button>Tas</button>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="product-detail" id="pShow">
+            <button id="close">back</button>
+            <img
+              src="https://down-id.img.susercontent.com/file/id-11134201-23030-qtyhk73ispovbf"
+              alt=""
+              width="300"
+            />
+            <h2>Tas Carier EIGER</h2>
+            <p class="harga">Rp. 65.000/3 hari</p>
+            <div class="d-inline-grid gap-5">
+              <button>SEWA SEKARANG</button>
+              <button>MASUKAN KE KERANJANG</button>
+            </div>
+          </div>
+          <div class="product-list">
+            <div class="grid grid-cols-4 text-center">
+              <div class="product" id="pClick">
+                <img
+                  src="https://down-id.img.susercontent.com/file/id-11134201-23030-qtyhk73ispovbf"
+                  alt=""
+                />
+              </div>
+              <div class="product">
+                <img
+                  src="https://down-id.img.susercontent.com/file/id-11134201-23030-qtyhk73ispovbf"
+                  alt=""
+                />
+              </div>
+              <div class="product">
+                <img
+                  src="https://down-id.img.susercontent.com/file/id-11134201-23030-qtyhk73ispovbf"
+                  alt=""
+                />
+              </div>
+              <div class="product">
+                <img
+                  src="https://down-id.img.susercontent.com/file/id-11134201-23030-qtyhk73ispovbf"
+                  alt=""
+                />
+              </div>
+              <div class="product">
+                <img
+                  src="https://down-id.img.susercontent.com/file/id-11134201-23030-qtyhk73ispovbf"
+                  alt=""
+                />
+              </div>
+              <div class="product">
+                <img
+                  src="https://down-id.img.susercontent.com/file/id-11134201-23030-qtyhk73ispovbf"
+                  alt=""
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      document.getElementById("pClick").addEventListener("click", function () {
+        document.getElementById("pShow").classList.add("show");
+        document.getElementById("close").classList.remove("show");
+      });
+      document.getElementById("close").addEventListener("click", function () {
+        document.getElementById("pShow").classList.remove("show");
+      });
+    </script>
+  </body>
+</html>

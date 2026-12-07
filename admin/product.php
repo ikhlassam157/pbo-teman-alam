@@ -3,12 +3,63 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard</title>
+    <title>Product</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
   </head>
   <link rel="stylesheet" href="../assets/css/admin.css">
   <body>
+    <!-- Popup -->
+    <div id="modalProduk" class="modal-overlay" style="display: none">
+      <div class="modal-box">
+        <h2 id="modalJudul" class="fw-bold">Tambah Produk</h2>
+
+        <form action="produk.php" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="id_produk" id="input_id_produk" />
+          <input type="hidden" name="aksi" id="input_aksi" value="tambah" />
+
+          <label>Nama</label><br />
+          <input type="text" name="nama" id="input_nama" required />
+
+          <div class="grid-2-kolom">
+            <div>
+              <label>Kategori</label>
+              <select name="id_kategori" id="input_kategori" required>
+                <option value="">Pilih Kategori</option>
+              </select>
+            </div>
+            <div>
+              <label>Foto</label>
+              <input
+                type="file"
+                name="foto"
+                id="input_foto"
+                accept="image/*"
+              />
+            </div>
+          </div>
+
+          <div class="grid-2-kolom">
+            <div>
+              <label>Stok</label>
+              <input type="number" name="stok" id="input_stok" required />
+            </div>
+            <div>
+              <label>Harga</label>
+              <input type="number" name="harga" id="input_harga" required />
+            </div>
+          </div>
+
+          <label>Deskripsi</label><br />
+          <textarea name="deskripsi" id="input_deskripsi" rows="4"></textarea>
+
+          <button type="submit" name="submit_produk" class="btn-kirim">
+            Kirim
+          </button>
+        </form>
+      </div>
+    </div>
+
     <div class="d-flex flex-row">
       <?php include "../components/sidebar.php" ?>
 
@@ -36,8 +87,8 @@
                 <i class="bi bi-search"></i>
               </button>
             </form>
-            <button class="filter d-flex gap-1">
-              <i class="bi bi-funnel-fill"></i>FILTER
+            <button class="filter d-flex gap-1" onclick="bukaModalTambah()">
+              +Tambah Data
             </button>
           </div>
         </div>
@@ -74,7 +125,16 @@
                     <td>Rp. 125.000</td>
                     <td>7</td>
                     <td>
-                      <button class="btn btn-success">
+                      <button
+                        class="btn btn-success"
+                        onclick="bukaModalEdit(this)"
+                        data-id=""
+                        data-nama=""
+                        data-kategori=""
+                        data-stok=""
+                        data-harga=""
+                        data-deskripsi=""
+                      >
                         <i class="bi bi-pen-fill"></i>
                       </button>
                       <button class="btn btn-danger">
@@ -90,6 +150,7 @@
       </main>
     </div>
 
+    <script src="../assets/js/product.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>

@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Admin</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap");
+      * {
+        scroll-behavior: smooth;
+        font-family: "Urbanist", sans-serif;
+        font-optical-sizing: auto;
+        box-sizing: border-box;
+      }
+      body {
+        overflow-x: hidden;
+        background-color: #f4f6f9;
+      }
+
+      .sidebar {
+        width: 100%;
+        background-color: #123f36;
+        color: #fff;
+      }
+
+      .sidebar {
+        width: 300px;
+        min-height: 100vh;
+        flex-shrink: 0; /
+      }
+
+      .sidebar .nav-link {
+        color: rgba(255, 255, 255, 0.8);
+        padding: 17px 20px;
+        font-size: 20px;
+        text-align: center;
+        font-weight: 300;
+      }
+
+      .sidebar .nav-link:hover,
+      .sidebar .nav-link.active {
+        background-color: #f4f6f9;
+        color: #123f36;
+        font-weight: 700;
+      }
+
+      .main-content {
+        flex-grow: 1;
+        min-width: 0;
+      }
+      .main-content table button{
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        border: none;
+        color: #fff;
+      }
+      .status button{
+        background-color: transparent;
+      }
+      .status a:hover,
+      .status a.active{
+        background-color: #123f36;
+        border-radius: 5px;
+        color: #fff;
+      }
+      .status a{
+        text-decoration: none;
+        color: #000;
+        font-weight: 500;
+        padding: 10px 22px;
+        transition: .2s all;
+      }
+      .search input{
+        width: 100%;
+        border: 2px solid #123f36;
+        padding: 6px 12px;
+        border-radius: 7px;
+      }
+      .search input:focus {
+        outline: 5px #0f332c;
+        box-shadow: 0px 0px 3px #0f332c;
+      }
+      .search button{
+        position: absolute;
+        right: 12px;
+        top: 6px;
+        background-color: #123f36;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 27px;
+        height: 27px;
+        color: #fff;
+        border-radius: 50%;
+        font-size: 12px;
+        border: 0;
+      }
+      .filter {
+        padding: 8px 22px;
+        font-weight: bold;
+        border: none;
+        background-color: #123f36;
+        color: #fff;
+        border-radius: 7px;
+      }
+      .filter:hover {
+        background-color: rgb(18, 54, 47);
+        transition: 0.2s all;
+        box-shadow: 0px 0px 3px #0f332c;
+      }
+      /* Popup */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 999;
+      }
+      .modal-box {
+          background: #fff;
+          padding: 30px;
+          border-radius: 10px;
+          width: 550px;
+          max-width: 90%;
+          position: relative;
+      }
+      .grid-2-kolom {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 15px;
+      }
+      .btn-kirim {
+          width: 100%;
+          background-color: #133126; /* Hijau gelap sesuai mockup */
+          color: white;
+          padding: 12px;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+          margin-top: 15px;
+      }
+      form label{
+        color: #123f36;
+        font-weight: 600;
+        margin: 5px 0;
+      }
+      form input, form select, form textarea{
+        width: 100%;
+        border: 2px solid #123f36;
+        border-radius: 4px;
+        padding: 8px 12px;
+        resize: none;
+      }
+      form input[type="file"]{
+        padding: 4px 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="d-flex flex-row">
+      <div id="modalProduk" class="modal-overlay" style="display: none">
+        <div class="modal-box">
+          <h2 id="modalJudul" class="fw-bold">Tambah Produk</h2>
+
+          <form action="produk.php" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="id_produk" id="input_id_produk" />
+            <input type="hidden" name="aksi" id="input_aksi" value="tambah" />
+
+            <label>Nama</label><br />
+            <input type="text" name="nama" id="input_nama" required />
+
+            <div class="grid-2-kolom">
+              <div>
+                <label>Kategori</label>
+                <select name="id_kategori" id="input_kategori" required>
+                  <option value="">Pilih Kategori</option>
+                </select>
+              </div>
+              <div>
+                <label>Foto</label>
+                <input
+                  type="file"
+                  name="foto"
+                  id="input_foto"
+                  accept="image/*"
+                />
+              </div>
+            </div>
+
+            <div class="grid-2-kolom">
+              <div>
+                <label>Stok</label>
+                <input type="number" name="stok" id="input_stok" required />
+              </div>
+              <div>
+                <label>Harga</label>
+                <input type="number" name="harga" id="input_harga" required />
+              </div>
+            </div>
+
+            <label>Deskripsi</label><br />
+            <textarea name="deskripsi" id="input_deskripsi" rows="4"></textarea>
+
+            <button type="submit" name="submit_produk" class="btn-kirim">
+              Kirim
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <aside class="sidebar py-4 d-flex flex-column justify-content-between">
+        <div>
+          <div class="d-flex align-items-center gap-2 mb-4 px-5 pb-4">
+            <i class="bi bi-person-circle fs-1"></i>
+            <div>
+              <h5 class="m-0">Username</h5>
+              <p class="m-0 opacity-75 fw-light">Admin</p>
+            </div>
+          </div>
+          <div class="">
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a class="nav-link" href="#">Dashboard</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="#">Pesanan</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">Produk</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#"> Pelanggan</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="pt-3 border-top border-secondary mt-4 mx-4">
+          <a
+            href="#"
+            class="btn btn-light w-100 fw-bold py-2"
+            style="color: #123f36"
+            ><i class="bi bi-box-arrow-left me-2"></i> Keluar</a
+          >
+        </div>
+      </aside>
+
+      <main class="main-content p-5">
+        <div class="d-flex justify-content-between align-items-center">
+          <h1 class="m-0 fw-bold">Pesanan</h1>
+          <span class="text-muted small">Halo, Admin</span>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center my-4">
+          <div class="status">
+            <a href="" class="active">Semua</a>
+            <a href="">Selesai</a>
+            <a href="">Dipinjam</a>
+            <a href="">Diproses</a>
+          </div>
+          <div class="fitur d-flex gap-4">
+            <form
+              method=""
+              class="search position-relative"
+              style="width: 300px"
+            >
+              <input type="text" />
+              <button type="submit">
+                <i class="bi bi-search"></i>
+              </button>
+            </form>
+            <button class="filter d-flex gap-1" onclick="bukaModalTambah()">
+              +Tambah Data
+            </button>
+          </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Foto</th>
+                    <th>Nama Produk</th>
+                    <th>Kategori</th>
+                    <th>Deskripsi</th>
+                    <th>Harga</th>
+                    <th>Stok</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>
+                      <img
+                        src="https://i.pinimg.com/1200x/28/75/bc/2875bca55f96dd7a5596b5d832f4a31f.jpg"
+                        alt=""
+                        width="50"
+                        height="50"
+                        class="rounded rounded-2 object-fit-cover"
+                      />
+                    </td>
+                    <td>Tas Carier Eiger</td>
+                    <td>Tas</td>
+                    <td>Berkualitas</td>
+                    <td>Rp. 125.000</td>
+                    <td>7</td>
+                    <td>
+                      <button
+                        class="btn btn-success"
+                        onclick="bukaModalEdit(this)"
+                        data-id=""
+                        data-nama=""
+                        data-kategori=""
+                        data-stok=""
+                        data-harga=""
+                        data-deskripsi=""
+                      >
+                        <i class="bi bi-pen-fill"></i>
+                      </button>
+                      <button class="btn btn-danger">
+                        <i class="bi bi-trash-fill hapus"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      const modal = document.getElementById("modalProduk");
+
+      function bukaModalTambah() {
+        document.getElementById("modalJudul").innerText = "Tambah Produk";
+        document.getElementById("input_aksi").value = "tambah";
+        document.getElementById("input_id_produk").value = "";
+
+        document.getElementById("input_nama").value = "";
+        document.getElementById("input_kategori").value = "";
+        document.getElementById("input_stok").value = "";
+        document.getElementById("input_harga").value = "";
+        document.getElementById("input_deskripsi").value = "";
+
+        document.getElementById("input_foto").required = true;
+
+        modal.style.display = "flex";
+      }
+
+      function bukaModalEdit(btn) {
+        document.getElementById("modalJudul").innerText = "Edit Produk";
+        document.getElementById("input_aksi").value = "edit";
+
+        // Ambil data dari atribut data-* tombol yang diklik
+        document.getElementById("input_id_produk").value =
+          btn.getAttribute("data-id");
+        document.getElementById("input_nama").value =
+          btn.getAttribute("data-nama");
+        document.getElementById("input_kategori").value =
+          btn.getAttribute("data-kategori");
+        document.getElementById("input_stok").value =
+          btn.getAttribute("data-stok");
+        document.getElementById("input_harga").value =
+          btn.getAttribute("data-harga");
+        document.getElementById("input_deskripsi").value =
+          btn.getAttribute("data-deskripsi");
+
+        document.getElementById("input_foto").required = false;
+
+        modal.style.display = "flex";
+      }
+
+      window.onclick = function (event) {
+        if (event.target == modal) {
+          modal.style.display = "none";
+        }
+      };
+    </script>
+  </body>
+</html>
