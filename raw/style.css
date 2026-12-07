@@ -148,6 +148,7 @@ section {
   border-radius: 5px;
 }
 .item {
+  position: relative;
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.7);
   border-radius: 7px;
   cursor: pointer;
@@ -158,6 +159,37 @@ section {
   align-items: center;
 }
 
+.item-detail.show {
+  transition: 0.5s ease-in-out;
+  opacity: 100;
+}
+.item-detail {
+  position: absolute;
+  opacity: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  color: #fff;
+  background-color: #0f332c;
+  text-align: center;
+  border-radius: 7px;
+}
+
+.item-detail button {
+  border-radius: 5px;
+  background-color: #fff;
+  color: #123f36;
+  font-weight: 700;
+  padding: 8px 12px;
+  border: none;
+}
+.item-detail button:hover {
+  transition: 0.3s all;
+  background-color: #eee;
+}
 /* About */
 .about img {
   width: 100%;

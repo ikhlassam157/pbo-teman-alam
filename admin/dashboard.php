@@ -1,3 +1,6 @@
+<?php
+$nav = "Dashboard";
+?>
 <!doctype html>
 <html lang="id">
   <head>

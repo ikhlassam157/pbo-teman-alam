@@ -1,3 +1,7 @@
+<?php
+$nav = "Produk";
+?>
+
 <!doctype html>
 <html lang="id">
   <head>

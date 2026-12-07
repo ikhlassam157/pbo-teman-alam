@@ -10,13 +10,13 @@
         <div>
             <ul class="nav flex-column">
                 <li class="nav-item">
-                    <a class="nav-link active" href="../admin/dashboard.php">Dashboard</a>
+                    <a class="nav-link <?= ($nav == "Dashboard") ? "active" : ""; ?>" href="../admin/dashboard.php">Dashboard</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="../admin/order.php">Pesanan</a>
+                    <a class="nav-link <?= ($nav == "Pesanan") ? "active" : ""; ?>" href="../admin/order.php">Pesanan</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="../admin/product.php">Produk</a>
+                    <a class="nav-link <?= ($nav == "Produk") ? "active" : ""; ?>" href="../admin/product.php">Produk</a>
                 </li>
             </ul>
         </div>

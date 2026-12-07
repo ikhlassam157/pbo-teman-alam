@@ -1,3 +1,6 @@
+<?php
+$nav = "Pesanan";
+?>
 <!doctype html>
 <html lang="id">
   <head>
