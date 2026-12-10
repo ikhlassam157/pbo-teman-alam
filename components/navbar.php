@@ -16,7 +16,7 @@
                 <a href=""><i class="bi bi-bag-fill"></i></a>
             </div>
             <div class="login">
-                <a href=""><i class="bi bi-person-fill"></i></a>
+                <a href="./user/cart.php"><i class="bi bi-person-fill"></i></a>
             </div>
         </div>
     </div>

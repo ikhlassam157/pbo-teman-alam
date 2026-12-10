@@ -1,3 +1,8 @@
+<?php
+$koneksi = mysqli_connect("localhost", "root", "", "db_teman_alam");
+
+    $tampil = $koneksi->query("SELECT * FROM produk");
+?>
 <section id="product" class="product">
     <div class="container">
         <div class="row">
@@ -22,96 +27,33 @@
             <div class="col-12">
                 <div class="product-list" style="margin: 2rem 0">
                     <div class="grid grid-cols-4 text-center">
-                        <div class="item" id="item">
+                        <?php if($tampil->num_rows > 0){
+                            while($data = $tampil->fetch_assoc()){ ?>
 
-                            <div class="item-detail px-5 py-5" id="itemShow">
-                                <div>
-                                    <h3 class="fw-bold">Tas Carier Eiger</h3>
-                                    <h5 class="opacity-75 fw-regular">Rp. 55.000/Kegiatan</h5>
+                            <div class="item position-relative" id="item">
+
+                                <div class="item-detail px-5 py-5">
+                                    <div>
+                                        <h3 class="fw-bold"><?= $data['nama'] ?></h3>
+                                        <h5 class="opacity-75 fw-regular">Rp. <?= $data['harga'] ?>/Kegiatan</h5>
+                                    </div>
+                                    <div class="position-absolute d-flex justify-content-between gap-4" style="left: 15px; right: 15px; bottom: 15px">
+                                        <button class="cart-item"><i class="bi bi-bag-fill"></i></button>
+                                        <button class="sewa text-center w-100">Sewa Sekarang</button>
+                                    </div>
                                 </div>
-                                <div class="position-absolute d-flex justify-content-between gap-4" style="left: 15px; right: 15px; bottom: 15px">
-                                    <button class="cart-item"><i class="bi bi-bag-fill"></i></button>
-                                    <button class="sewa text-center w-100">Sewa Sekarang</button>
-                                </div>
+
+                                <img
+                                src="assets/img/<?= $data['foto']; ?>"
+                                alt=""
+                                />
                             </div>
 
-                            <img
-                            src="https://down-id.img.susercontent.com/file/id-11134201-23030-qtyhk73ispovbf"
-                            alt=""
-                            />
-                        </div>
-                        <div class="item">
-                            <img
-                            src="https://down-id.img.susercontent.com/file/id-11134201-23030-qtyhk73ispovbf"
-                            alt=""
-                            />
-                        </div>
-                        <div class="item">
-                            <img
-                            src="https://down-id.img.susercontent.com/file/id-11134201-23030-qtyhk73ispovbf"
-                            alt=""
-                            />
-                        </div>
-                        <div class="item">
-                            <img
-                            src="https://down-id.img.susercontent.com/file/id-11134201-23030-qtyhk73ispovbf"
-                            alt=""
-                            />
-                        </div>
-                        <div class="item">
-                            <img
-                            src="https://down-id.img.susercontent.com/file/id-11134201-23030-qtyhk73ispovbf"
-                            alt=""
-                            />
-                        </div>
-                        <div class="item">
-                            <img
-                            src="https://down-id.img.susercontent.com/file/id-11134201-23030-qtyhk73ispovbf"
-                            alt=""
-                            />
-                        </div>
-                        <div class="item">
-                            <img
-                            src="https://down-id.img.susercontent.com/file/id-11134201-23030-qtyhk73ispovbf"
-                            alt=""
-                            />
-                        </div>
-                        <div class="item">
-                            <img
-                            src="https://down-id.img.susercontent.com/file/id-11134201-23030-qtyhk73ispovbf"
-                            alt=""
-                            />
-                        </div>
-                        <div class="item">
-                            <img
-                            src="https://down-id.img.susercontent.com/file/id-11134201-23030-qtyhk73ispovbf"
-                            alt=""
-                            />
-                        </div>
-                        <div class="item">
-                            <img
-                            src="https://down-id.img.susercontent.com/file/id-11134201-23030-qtyhk73ispovbf"
-                            alt=""
-                            />
-                        </div>
-                        <div class="item">
-                            <img
-                            src="https://down-id.img.susercontent.com/file/id-11134201-23030-qtyhk73ispovbf"
-                            alt=""
-                            />
-                        </div>
-                        <div class="item">
-                            <img
-                            src="https://down-id.img.susercontent.com/file/id-11134201-23030-qtyhk73ispovbf"
-                            alt=""
-                            />
-                        </div>
-                        <div class="item">
-                            <img
-                            src="https://down-id.img.susercontent.com/file/id-11134201-23030-qtyhk73ispovbf"
-                            alt=""
-                            />
-                        </div>
+                            <?php } ?>
+                        <?php } else {
+                            echo "Tidak ada data";
+                        } ?>
+                    
                     </div>
                 </div>
             </div>

@@ -1,6 +1,6 @@
 <footer>
-    <img src="assets/img/logo.png" alt="" width="120" />
-    <div class="nav-footer d-flex gap-5">
+    <img src="assets/img/logo.png" alt="" width="120"/>
+    <div class="nav-footer d-flex gap-5 pt-4">
         <a href="#home">Home</a>
         <a href="#product">Produk</a>
         <a href="#about">Tentang Kami</a>
