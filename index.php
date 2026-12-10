@@ -28,7 +28,7 @@
         document.getElementById("item").addEventListener("mouseenter", function () {
           document.getElementById("itemShow").classList.add("show");
         });
-        ent.getElementById("item").addEventListener("mouseleave", function () {
+        document.getElementById("item").addEventListener("mouseleave", function () {
           document.getElementById("itemShow").classList.remove("show");
         });
     </script>

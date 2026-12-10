@@ -151,6 +151,7 @@ section {
   border-radius: 5px;
 }
 .item {
+  position: relative;
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.7);
   border-radius: 7px;
   cursor: pointer;
