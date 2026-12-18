@@ -13,10 +13,16 @@
         </div>
         <div class="user d-flex gap-5" style="font-size: 15px">
             <div class="cart">
-                <a href=""><i class="bi bi-bag-fill"></i></a>
+                <a href="
+                    <?= (isset($_SESSION['user']) ?  './user/cart.php' : './auth/login.php') ?>">
+                    <i class="bi bi-bag-fill"></i>
+                </a>
             </div>
             <div class="login">
-                <a href="./user/cart.php"><i class="bi bi-person-fill"></i></a>
+                <a href="
+                    <?= (isset($_SESSION['user']) ?  './user/order.php' : './auth/login.php') ?>">
+                    <i class="bi bi-person-fill"></i>
+                </a>
             </div>
         </div>
     </div>

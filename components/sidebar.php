@@ -1,14 +1,18 @@
+<?php 
+$user = $_SESSION['user'];
+?>
 <aside class="sidebar py-4 d-flex flex-column justify-content-between">
     <div>
         <div class="d-flex align-items-center gap-2 mb-4 px-5 pb-4">
             <i class="bi bi-person-circle fs-1"></i>
             <div>
-                <h5 class="m-0">Username</h5>
-                <p class="m-0 opacity-75 fw-light">Admin</p>
+                <h5 class="m-0"><?= $user['username']; ?></h5>
+                <p class="m-0 opacity-75 fw-light"><?= $user['role']; ?></p>
             </div>
         </div>
         <div>
             <ul class="nav flex-column">
+                <?php if($user['role'] === 'admin') { ?>
                 <li class="nav-item">
                     <a class="nav-link <?= ($nav == "Dashboard") ? "active" : ""; ?>" href="../admin/dashboard.php">Dashboard</a>
                 </li>
@@ -18,6 +22,17 @@
                 <li class="nav-item">
                     <a class="nav-link <?= ($nav == "Produk") ? "active" : ""; ?>" href="../admin/product.php">Produk</a>
                 </li>
+                <?php } else { ?>
+                <li class="nav-item">
+                    <a class="nav-link <?= ($nav == "Pesanan") ? "active" : ""; ?>" href="../user/order.php">Pesanan</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= ($nav == "Keranjang") ? "active" : ""; ?>" href="../user/cart.php">Keranjang</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= ($nav == "Profile") ? "active" : ""; ?>" href="../user/profile.php">Profile</a>
+                </li>
+                <?php } ?>
             </ul>
         </div>
     </div>

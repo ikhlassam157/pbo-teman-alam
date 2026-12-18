@@ -1,5 +1,11 @@
 <?php
-$nav = "Pesanan";
+session_start();
+
+if(!isset($_SESSION['user'])){
+  header('location: ../index.php');
+};
+
+$nav = "Keranjang";
 ?>
 <!doctype html>
 <html lang="id">

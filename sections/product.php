@@ -1,7 +1,12 @@
 <?php
-$koneksi = mysqli_connect("localhost", "root", "", "db_teman_alam");
+require_once "./config/Koneksi.php";
+require_once "./config/User.php";
 
-    $tampil = $koneksi->query("SELECT * FROM produk");
+$database = new Database();
+$conn = $database->getConnection();
+
+$produk = new Produk($conn);
+$tampil = $produk->getAll();
 ?>
 <section id="product" class="product">
     <div class="container">
@@ -38,8 +43,14 @@ $koneksi = mysqli_connect("localhost", "root", "", "db_teman_alam");
                                         <h5 class="opacity-75 fw-regular">Rp. <?= $data['harga'] ?>/Kegiatan</h5>
                                     </div>
                                     <div class="position-absolute d-flex justify-content-between gap-4" style="left: 15px; right: 15px; bottom: 15px">
-                                        <button class="cart-item"><i class="bi bi-bag-fill"></i></button>
-                                        <button class="sewa text-center w-100">Sewa Sekarang</button>
+                                        <a href="
+                                            <?= (isset($_SESSION['user']) ?  './user/cart.php' : './auth/login.php') ?>">
+                                            <button class="cart-item"><i class="bi bi-bag-fill"></i></button>
+                                        </a>
+                                        <a href="
+                                            <?= (isset($_SESSION['user']) ?  './user/order.php' : './auth/login.php') ?>" class="w-100">
+                                            <button class="sewa text-center w-100">Sewa Sekarang</button>
+                                        </a>
                                     </div>
                                 </div>
 

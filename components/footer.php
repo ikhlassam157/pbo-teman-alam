@@ -1,10 +1,10 @@
 <footer>
     <img src="assets/img/logo.png" alt="" width="120"/>
     <div class="nav-footer d-flex gap-5 pt-4">
-        <a href="#home">Home</a>
-        <a href="#product">Produk</a>
-        <a href="#about">Tentang Kami</a>
-        <a href="#contact">Kontak</a>
+        <a href="../index.php#home">Home</a>
+        <a href="../index.php#product">Produk</a>
+        <a href="../index.php#about">Tentang Kami</a>
+        <a href="../index.php#contact">Kontak</a>
     </div>
     <div class="bantuan">
         <h4 class="fw-bold my-5">Bantuan</h4>

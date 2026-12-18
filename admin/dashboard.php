@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 $nav = "Dashboard";
 ?>
 <!doctype html>
