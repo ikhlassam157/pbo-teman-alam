@@ -6,7 +6,7 @@ class Database {
     private $pass = "";
     private $db   = "db_teman_alam";
 
-    protected $conn;// inheritance
+    protected $conn; // inheritance
 
     public function __construct() { // constructor untuk membuat koneksi ke database
         try {

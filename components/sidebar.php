@@ -22,6 +22,6 @@
         </div>
     </div>
     <div class="pt-3 border-top border-secondary mt-4 mx-4">
-        <a href="#" class="btn btn-light w-100 fw-bold py-2" style="color: #123f36"><i class="bi bi-box-arrow-left me-2"></i> Keluar</a>
+        <a href="../auth/logout.php" class="btn btn-light w-100 fw-bold py-2" style="color: #123f36"><i class="bi bi-box-arrow-left me-2"></i> Keluar</a>
     </div>
 </aside>
