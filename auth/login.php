@@ -11,12 +11,12 @@ if (isset($_POST['login'])) {
     $conn = $database->getConnection();
     $auth = new Auth($conn);
 
-    $role = $auth->login($_POST['username'], $_POST['pass']);
+    $role = $auth->login($_POST['username'], $_POST['password']);
 
     if ($role === 'user') {
         header('Location: ../index.php');
         exit;
-    } elseif ($role === 'admin') {
+    } else if ($role === 'admin') {
         header('Location: ../admin/dashboard.php');
         exit;
     } else {
@@ -51,7 +51,7 @@ if (isset($_POST['login'])) {
                 </div>
                 <div class="text-start position-relative">
                     <label for="">Password</label><br />
-                    <input type="password" id="pass" />
+                    <input type="password" name="password" id="pass" />
                     <i class="bi bi-eye-slash-fill pass" onclick="password()"></i>
                 </div>
                 <button 

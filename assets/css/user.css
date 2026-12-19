@@ -115,15 +115,23 @@ form label{
 form input, form textarea, form button{
     width: 100%;
     border: 2px solid #123f36;
-    border-radius: 4px;
+    border-radius: 10px;
     padding: 8px 12px;
     resize: none;
+}
+.pass {
+    position: absolute;
+    top: 45px;
+    right: 15px;
+    font-size: 20px;
+    cursor: pointer;
 }
 
 /* Footer */
 footer {
   position: relative;
   bottom: 0;
+  color: #fff;
   background-color: #123f36;
   padding: 2rem;
   width: 100%;
