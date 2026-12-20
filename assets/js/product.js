@@ -10,8 +10,10 @@ function bukaModalTambah() {
     document.getElementById("input_stok").value = "";
     document.getElementById("input_harga").value = "";
     document.getElementById("input_deskripsi").value = "";
+    document.getElementById("input_foto").value = "";
 
     document.getElementById("input_foto").required = true;
+    document.getElementById("label_foto_opsional").innerText = "";
 
     modal.style.display = "flex";
 }
@@ -32,10 +34,16 @@ function bukaModalEdit(btn) {
         btn.getAttribute("data-harga");
     document.getElementById("input_deskripsi").value =
         btn.getAttribute("data-deskripsi");
+    document.getElementById("input_foto").value = "";
 
     document.getElementById("input_foto").required = false;
+    document.getElementById("label_foto_opsional").innerText = "(Opsional)";
 
     modal.style.display = "flex";
+}
+
+function tutupModal() {
+    modal.style.display = "none";
 }
 
 window.onclick = function (event) {

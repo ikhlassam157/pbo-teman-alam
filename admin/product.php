@@ -1,7 +1,42 @@
 <?php
 session_start();
+//cek hanya admin yang bisa akses
+if (!isset($_SESSION['user']) || $_SESSION['user']['role'] !== 'admin') {
+    header("Location: ../auth/login.php");
+    exit;
+}
 
 $nav = "Produk";
+
+require_once '../models/Produk.php';
+$produkObj = new Produk();
+
+if (isset($_POST['submit_produk'])) {
+    $aksi = $_POST['aksi'] ?? 'tambah';
+
+    if ($aksi === 'edit') {
+        $hasil = $produkObj->editProduk($_POST, $_FILES);
+    } else {
+        $hasil = $produkObj->tambahProduk($_POST, $_FILES);
+    }
+
+    $_SESSION['flash'] = $hasil;
+    header("Location: product.php");
+    exit;
+}
+
+if (isset($_GET['hapus'])) {
+    $hasil = $produkObj->hapusProduk($_GET['hapus']);
+    $_SESSION['flash'] = $hasil;
+    header("Location: product.php");
+    exit;
+}
+
+$kategoriAktif  = $_GET['kategori'] ?? 'Semua';
+$keywordCari    = trim($_GET['cari'] ?? '');
+
+$daftarKategori = $produkObj->getKategoriList();
+$daftarProduk   = $produkObj->getAllProduk($kategoriAktif, $keywordCari);
 ?>
 
 <!doctype html>
@@ -20,18 +55,21 @@ $nav = "Produk";
       <div class="modal-box">
         <h2 id="modalJudul" class="fw-bold">Tambah Produk</h2>
 
-        <form action="produk.php" method="POST" enctype="multipart/form-data">
+        <form action="product.php" method="POST" enctype="multipart/form-data">
           <input type="hidden" name="id_produk" id="input_id_produk" />
           <input type="hidden" name="aksi" id="input_aksi" value="tambah" />
 
-          <label>Nama</label><br />
+          <label>Nama Produk</label><br />
           <input type="text" name="nama" id="input_nama" required />
 
           <div class="grid-2-kolom">
             <div>
               <label>Kategori</label>
-              <select name="id_kategori" id="input_kategori" required>
+              <select name="kategori" id="input_kategori" required>
                 <option value="">Pilih Kategori</option>
+                <?php foreach ($daftarKategori as $kat) : ?>
+                  <option value="<?= htmlspecialchars($kat); ?>"><?= htmlspecialchars($kat); ?></option>
+                <?php endforeach; ?>
               </select>
             </div>
             <div>
@@ -40,7 +78,7 @@ $nav = "Produk";
                 type="file"
                 name="foto"
                 id="input_foto"
-                accept="image/*"
+                accept="image/jpeg,image/png,image/webp"
               />
             </div>
           </div>
@@ -51,7 +89,7 @@ $nav = "Produk";
               <input type="number" name="stok" id="input_stok" required />
             </div>
             <div>
-              <label>Harga</label>
+              <label>Harga Sewa</label>
               <input type="number" name="harga" id="input_harga" required />
             </div>
           </div>
@@ -71,24 +109,38 @@ $nav = "Produk";
 
       <main class="main-content p-5">
         <div class="d-flex justify-content-between align-items-center">
-          <h1 class="m-0 fw-bold">Pesanan</h1>
+          <h1 class="m-0 fw-bold">Produk</h1>
           <span class="text-muted small">Halo, Admin</span>
         </div>
 
-        <div class="d-flex justify-content-between align-items-center my-4">
-          <div class="status">
-            <a href="" class="active">Semua</a>
-            <a href="">Tas</a>
-            <a href="">Sepatu</a>
-            <a href="">Jaket</a>
+       <!-- Notifikasi Berhasil / Gagal -->
+        <?php if (isset($_SESSION['flash'])) : ?>
+          <div class="alert alert-<?= $_SESSION['flash']['status'] ? 'success' : 'danger'; ?> alert-dismissible fade show mt-3 mb-0" role="alert">
+            <?= htmlspecialchars($_SESSION['flash']['pesan']); ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
           </div>
-          <div class="fitur d-flex gap-4">
-            <form
-              method=""
-              class="search position-relative"
-              style="width: 300px"
-            >
-              <input type="text" />
+          <?php unset($_SESSION['flash']); ?>
+        <?php endif; ?>
+
+                <!-- Filter Kategori & Pencarian -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 my-4">
+          <div class="status d-flex flex-wrap gap-1">
+            <?php
+              $tabs = array_merge(['Semua'], $daftarKategori);
+              foreach ($tabs as $tab) :
+                $isActive = ($kategoriAktif === $tab) ? 'active' : '';
+                $urlTab   = 'product.php?kategori=' . urlencode($tab) . ($keywordCari !== '' ? '&cari=' . urlencode($keywordCari) : '');
+            ?>
+              <a href="<?= $urlTab; ?>" class="<?= $isActive; ?>"><?= htmlspecialchars($tab); ?></a>
+            <?php endforeach; ?>
+          </div>
+
+         <div class="fitur d-flex gap-3">
+            <form method="GET" action="product.php" class="search position-relative" style="width: 280px">
+              <?php if ($kategoriAktif !== 'Semua') : ?>
+                <input type="hidden" name="kategori" value="<?= htmlspecialchars($kategoriAktif); ?>">
+              <?php endif; ?>
+              <input type="text" name="cari" placeholder="Cari produk..." value="<?= htmlspecialchars($keywordCari); ?>" />
               <button type="submit">
                 <i class="bi bi-search"></i>
               </button>
@@ -116,38 +168,62 @@ $nav = "Produk";
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>1</td>
-                    <td><img
-                        src="https://i.pinimg.com/1200x/28/75/bc/2875bca55f96dd7a5596b5d832f4a31f.jpg"
-                        alt=""
-                        width="50"
-                        height="50"
-                        class="rounded rounded-2 object-fit-cover"/>
-                    </td>
-                    <td>Tas Carier Eiger</td>
-                    <td>Tas</td>
-                    <td>Berkualitas</td>
-                    <td>Rp. 125.000</td>
-                    <td>7</td>
-                    <td>
-                      <button
-                        class="btn btn-success"
-                        onclick="bukaModalEdit(this)"
-                        data-id=""
-                        data-nama=""
-                        data-kategori=""
-                        data-stok=""
-                        data-harga=""
-                        data-deskripsi=""
-                      >
-                        <i class="bi bi-pen-fill"></i>
-                      </button>
-                      <button class="btn btn-danger">
-                        <i class="bi bi-trash-fill hapus"></i>
-                      </button>
-                    </td>
-                  </tr>
+                  <?php if (count($daftarProduk) > 0) : ?>
+                    <?php $no = 1; foreach ($daftarProduk as $row) : ?>
+                      <?php
+                        $pathFoto = '../assets/img/produk/' . $row['foto'];
+                        $srcFoto  = (!empty($row['foto']) && file_exists($pathFoto)) ? $pathFoto : '../assets/img/logo.png';
+                      ?>
+                      <tr>
+                        <td><?= $no++; ?></td>
+                        <td>
+                          <img
+                            src="<?= htmlspecialchars($srcFoto); ?>"
+                            alt="<?= htmlspecialchars($row['nama']); ?>"
+                            width="50"
+                            height="50"
+                            class="rounded rounded-2 object-fit-cover"
+                          />
+                        </td>
+                        <td class="fw-semibold"><?= htmlspecialchars($row['nama']); ?></td>
+                        <td><span class="badge bg-success-subtle text-success border border-success-subtle"><?= htmlspecialchars($row['kategori']); ?></span></td>
+                        <td style="max-width: 260px;" class="text-truncate" title="<?= htmlspecialchars($row['deskripsi']); ?>">
+                          <?= htmlspecialchars($row['deskripsi']); ?>
+                        </td>
+                        <td class="text-nowrap">Rp. <?= number_format($row['harga'], 0, ',', '.'); ?></td>
+                        <td><?= (int) $row['stok']; ?></td>
+                        <td class="text-nowrap">
+                          <button
+                            type="button"
+                            class="btn btn-success"
+                            onclick="bukaModalEdit(this)"
+                            data-id="<?= (int) $row['id_produk']; ?>"
+                            data-nama="<?= htmlspecialchars($row['nama'], ENT_QUOTES); ?>"
+                            data-kategori="<?= htmlspecialchars($row['kategori'], ENT_QUOTES); ?>"
+                            data-stok="<?= (int) $row['stok']; ?>"
+                            data-harga="<?= (int) $row['harga']; ?>"
+                            data-deskripsi="<?= htmlspecialchars($row['deskripsi'], ENT_QUOTES); ?>"
+                          >
+                            <i class="bi bi-pen-fill"></i>
+                          </button>
+                          <a
+                            href="product.php?hapus=<?= (int) $row['id_produk']; ?>"
+                            class="btn btn-danger rounded-circle d-inline-flex align-items-center justify-content-center"
+                            style="width: 40px; height: 40px;"
+                            onclick="return confirm('Yakin ingin menghapus produk <?= htmlspecialchars(addslashes($row['nama']), ENT_QUOTES); ?>?')"
+                          >
+                            <i class="bi bi-trash-fill hapus"></i>
+                          </a>
+                        </td>
+                      </tr>
+                    <?php endforeach; ?>
+                  <?php else : ?>
+                    <tr>
+                      <td colspan="8" class="text-center py-4 text-muted">
+                        Data produk tidak ditemukan.
+                      </td>
+                    </tr>
+                  <?php endif; ?>
                 </tbody>
               </table>
             </div>
