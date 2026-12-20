@@ -128,7 +128,7 @@ class Produk extends Database {
                 return ['status' => false, 'pesan' => $upload['pesan']];
             }
 
-            if ($foto !== 'default.jpg' && file_exists($this->uploadDir . $foto)) {
+            if (!empty($foto) && $foto !== 'default.jpg' && is_file($this->uploadDir . $foto)) {
                 unlink($this->uploadDir . $foto);
             }
             $foto = $upload['filename'];
@@ -162,7 +162,7 @@ class Produk extends Database {
 
         $sql = "DELETE FROM produk WHERE id_produk = $id";
         if ($this->conn->query($sql)) {
-            if ($produk['foto'] !== 'default.jpg' && file_exists($this->uploadDir . $produk['foto'])) {
+            if (!empty($produk['foto']) && $produk['foto'] !== 'default.jpg' && is_file($this->uploadDir . $produk['foto'])) {
                 unlink($this->uploadDir . $produk['foto']);
             }
             return ['status' => true, 'pesan' => 'Produk berhasil dihapus!'];

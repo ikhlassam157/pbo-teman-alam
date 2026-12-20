@@ -73,7 +73,7 @@ $daftarProduk   = $produkObj->getAllProduk($kategoriAktif, $keywordCari);
               </select>
             </div>
             <div>
-              <label>Foto</label>
+              <label for="input_foto">Foto <small id="label_foto_opsional" class="text-muted fw-normal"></small></label>
               <input
                 type="file"
                 name="foto"
