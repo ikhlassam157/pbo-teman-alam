@@ -17,6 +17,9 @@ class Produk extends Database {
     public function getKategoriList() {
         return ['Tas', 'Sepatu', 'Jaket', 'Tenda', 'Peralatan Masak'];
     }
+    public function getStatus() {
+        return [0, 1];
+    }
 
     // Ambil semua produk dengan filter kategori & pencarian
     public function getAllProduk($kategori = 'Semua', $keyword = '') {
@@ -88,7 +91,7 @@ class Produk extends Database {
         $nama      = $this->conn->real_escape_string(trim($data['nama']));
         $kategori  = $this->conn->real_escape_string(trim($data['kategori']));
         $harga     = (int) $data['harga'];
-        $stok      = (int) $data['stok'];
+        $status      = (int) $data['status'];
         $deskripsi = $this->conn->real_escape_string(trim($data['deskripsi']));
 
         $upload = $this->uploadFoto($file['foto'] ?? null);
@@ -97,8 +100,8 @@ class Produk extends Database {
         }
         $foto = $this->conn->real_escape_string($upload['filename']);
 
-        $sql = "INSERT INTO produk (kategori, nama, harga, deskripsi, foto, stok)
-                VALUES ('$kategori', '$nama', $harga, '$deskripsi', '$foto', $stok)";
+        $sql = "INSERT INTO produk (kategori, nama, harga, deskripsi, foto, status)
+                VALUES ('$kategori', '$nama', $harga, '$deskripsi', '$foto', $status)";
 
         if ($this->conn->query($sql)) {
             return ['status' => true, 'pesan' => 'Produk berhasil ditambahkan!'];
@@ -112,7 +115,7 @@ class Produk extends Database {
         $nama      = $this->conn->real_escape_string(trim($data['nama']));
         $kategori  = $this->conn->real_escape_string(trim($data['kategori']));
         $harga     = (int) $data['harga'];
-        $stok      = (int) $data['stok'];
+        $status      = (int) $data['status'];
         $deskripsi = $this->conn->real_escape_string(trim($data['deskripsi']));
 
         $produkLama = $this->getProdukById($id);
@@ -142,7 +145,7 @@ class Produk extends Database {
                     harga = $harga,
                     deskripsi = '$deskripsi',
                     foto = '$fotoSafe',
-                    stok = $stok
+                    status = $status
                 WHERE id_produk = $id";
 
         if ($this->conn->query($sql)) {

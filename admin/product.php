@@ -36,7 +36,9 @@ $kategoriAktif  = $_GET['kategori'] ?? 'Semua';
 $keywordCari    = trim($_GET['cari'] ?? '');
 
 $daftarKategori = $produkObj->getKategoriList();
+$status = $produkObj->getStatus();
 $daftarProduk   = $produkObj->getAllProduk($kategoriAktif, $keywordCari);
+
 ?>
 
 <!doctype html>
@@ -66,7 +68,7 @@ $daftarProduk   = $produkObj->getAllProduk($kategoriAktif, $keywordCari);
             <div>
               <label>Kategori</label>
               <select name="kategori" id="input_kategori" required>
-                <option value="">Pilih Kategori</option>
+                <option value="" disabled selected>Pilih Kategori</option>
                 <?php foreach ($daftarKategori as $kat) : ?>
                   <option value="<?= htmlspecialchars($kat); ?>"><?= htmlspecialchars($kat); ?></option>
                 <?php endforeach; ?>
@@ -85,8 +87,13 @@ $daftarProduk   = $produkObj->getAllProduk($kategoriAktif, $keywordCari);
 
           <div class="grid-2-kolom">
             <div>
-              <label>Stok</label>
-              <input type="number" name="stok" id="input_stok" required />
+              <label>Status</label>
+              <select name="status" id="input_status">
+                <option value="" disabled selected>Pilih Status</option>
+                <?php foreach ($status as $s) : ?>
+                  <option value="<?= htmlspecialchars($s); ?>"><?= ($s === 0) ? "Tidak Tersedia" : "Tersedia"; ?></option>
+                <?php endforeach; ?>
+              </select>
             </div>
             <div>
               <label>Harga Sewa</label>
@@ -163,7 +170,7 @@ $daftarProduk   = $produkObj->getAllProduk($kategoriAktif, $keywordCari);
                     <th>Kategori</th>
                     <th>Deskripsi</th>
                     <th>Harga</th>
-                    <th>Stok</th>
+                    <th>Status</th>
                     <th>Aksi</th>
                   </tr>
                 </thead>
@@ -191,7 +198,7 @@ $daftarProduk   = $produkObj->getAllProduk($kategoriAktif, $keywordCari);
                           <?= htmlspecialchars($row['deskripsi']); ?>
                         </td>
                         <td class="text-nowrap">Rp. <?= number_format($row['harga'], 0, ',', '.'); ?></td>
-                        <td><?= (int) $row['stok']; ?></td>
+                        <td><?= ($row['status'] == 0) ? "Tidak Tersedia" : "Tersedia"; ?></td>
                         <td class="text-nowrap">
                           <button
                             type="button"
@@ -200,7 +207,7 @@ $daftarProduk   = $produkObj->getAllProduk($kategoriAktif, $keywordCari);
                             data-id="<?= (int) $row['id_produk']; ?>"
                             data-nama="<?= htmlspecialchars($row['nama'], ENT_QUOTES); ?>"
                             data-kategori="<?= htmlspecialchars($row['kategori'], ENT_QUOTES); ?>"
-                            data-stok="<?= (int) $row['stok']; ?>"
+                            data-status="<?= (int) $row['status'] ?>"
                             data-harga="<?= (int) $row['harga']; ?>"
                             data-deskripsi="<?= htmlspecialchars($row['deskripsi'], ENT_QUOTES); ?>"
                           >
@@ -232,7 +239,7 @@ $daftarProduk   = $produkObj->getAllProduk($kategoriAktif, $keywordCari);
       </main>
     </div>
 
-    <script src="../assets/js/product.js"></script>
+    <script src="../assets/js/produact.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
