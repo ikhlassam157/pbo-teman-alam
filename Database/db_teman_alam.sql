@@ -1,3 +1,5 @@
+-- db sekarang dah bisa langsung import, tadi eror bekas kam uubah las
+
 CREATE DATABASE IF NOT EXISTS db_teman_alam CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE db_teman_alam;
 
@@ -25,17 +27,19 @@ CREATE TABLE produk (
     harga INT(11) NOT NULL,
     deskripsi TEXT,
     foto VARCHAR(255) DEFAULT 'default.jpg',
-    status tinyint(1) NOT NULL DEFAULT 1
-) 
+    status tinyint(1) NOT NULL DEFAULT 1,
+    PRIMARY KEY (id_produk)
+) ENGINE=InnoDB;
 
 CREATE TABLE pesanan (
     id_pesanan INT(11) NOT NULL AUTO_INCREMENT,
     id_user INT(11) NOT NULL,
     id_produk INT(11) NOT NULL,
     status ENUM('menunggu konfirmasi', 'dipinjam', 'terlambat', 'selesai') NOT NULL DEFAULT 'menunggu konfirmasi',
+    PRIMARY KEY (id_pesanan),
     CONSTRAINT fk_pesanan_user FOREIGN KEY (id_user) REFERENCES user(id_user) ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT fk_pesanan_produk FOREIGN KEY (id_produk) REFERENCES produk(id_produk) ON DELETE CASCADE ON UPDATE CASCADE
-) 
+) ENGINE=InnoDB;
 
 CREATE TABLE detail_pesanan (
     id_detail INT(11) NOT NULL AUTO_INCREMENT,
@@ -44,11 +48,12 @@ CREATE TABLE detail_pesanan (
     tgl_kembali DATE NOT NULL,
     tgl_dikembalikan DATE NOT NULL,
     denda INT(11) NOT NULL DEFAULT 0,
+    PRIMARY KEY (id_detail),
     CONSTRAINT fk_detail_pesanan FOREIGN KEY (id_pesanan) REFERENCES pesanan(id_pesanan) ON DELETE CASCADE ON UPDATE CASCADE
-) 
+) ENGINE=InnoDB;
 
 --------- Data dummy ---------- 
-INSERT INTO user (username, password, email, nama_lengkap, no_hp, alamat role) VALUES
+INSERT INTO user (username, password, email, nama_lengkap, no_hp, alamat ,role) VALUES
 ('admin', 'admin123', '', 'Admin Teman Alam', '', '', 'admin'),
 ('ikhlas', 'ikhlas123', 'ikhlas@gmail.com', 'Kel', '085712345678', 'pbg', 'user'),
 ('alif', 'alif123','alif@gmail.com', 'Santos', '089611223344', 'tsk', 'user'),
@@ -66,8 +71,10 @@ INSERT INTO produk (kategori, nama, harga, deskripsi, foto, status) VALUES
 
 INSERT INTO pesanan (id_user, id_produk, status) VALUES
 (2, 1, 'menunggu konfirmasi'),
-(3, 2, 'menunggu konfirmasi');
-(3, 6, 'menunggu konfirmasi');
+(3, 2, 'menunggu konfirmasi'),
+(4, 3, 'menunggu konfirmasi'),
+(2, 4, 'menunggu konfirmasi'),
+(3, 6, 'menunggu konfirmasi'),
 (4, 4, 'menunggu konfirmasi');
 
 
@@ -76,3 +83,4 @@ INSERT INTO detail_pesanan (id_pesanan, tgl_sewa, tgl_kembali, tgl_dikembalikan,
 (1, '2026-12-01', '2026-12-04','2026-12-11', 0),
 (2, '2026-11-25', '2026-11-28','2026-12-30', 0),
 (3, '2026-11-10', '2026-11-12','2026-12-14', 0);
+
