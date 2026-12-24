@@ -56,7 +56,7 @@ if(isset($_POST['update'])){
 
       <main class="main-content p-5">
         <div class="d-flex justify-content-between align-items-center">
-          <h1 class="m-0 fw-bold">Pesanan</h1>
+          <h1 class="m-0 fw-bold">Profil</h1>
           <span class="text-muted small">Halo, <?= $user['username']; ?></span>
         </div>
         <img
@@ -87,7 +87,7 @@ if(isset($_POST['update'])){
             <label for="">Email</label><br />
             <input type="email" name="email" value="<?= $user['email']; ?>"/>
           </div>
-          <div class="profile-data">
+          <div class="profile-data position-relative">
             <label for="">Password</label><br />
             <input type="password" name="password" id="pass" value="<?= $user['password']; ?>"/>
             <i class="bi bi-eye-slash-fill pass" onclick="password()"></i>

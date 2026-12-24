@@ -9,8 +9,47 @@ class Produk {
     }
     
     public function getAll() {
-        return $this->conn->query("SELECT * FROM produk");
+        return $this->conn->query("SELECT * FROM produk WHERE status=1");
         }
+}
+class Pesanan{
+    private $conn;
+
+    public function __construct($dbConnection) {
+        $this->conn = $dbConnection;
+    }
+
+    public function getAllPesanan($user, $keyword = '', $status = '', $sort = 'asc') {
+        $sql = "SELECT *, pesanan.status as status_pesanan FROM detail_pesanan
+                INNER JOIN pesanan on detail_pesanan.id_pesanan = pesanan.id_pesanan
+                INNER JOIN produk on pesanan.id_produk = produk.id_produk
+                INNER JOIN user on pesanan.id_user = user.id_user
+                WHERE pesanan.id_user=$user AND 1=1";
+
+        if (!empty($keyword)) {
+            $keywordSafe = $this->conn->real_escape_string($keyword);
+            $sql .= " AND (produk.nama LIKE '%$keywordSafe%')";
+            }
+    
+        if (!empty($status)) {
+            $statusSafe = $this->conn->real_escape_string($status);
+            $sql .= " AND pesanan.status = '$statusSafe'";
+        }
+
+        if ($sort === 'desc') {
+            $sql .= " ORDER BY produk.nama DESC";
+        } else {
+            $sql .= " ORDER BY produk.nama ASC";
+        }
+        $result = $this->conn->query($sql);
+        $data = [];
+        if ($result && $result->num_rows > 0) {
+            while ($row = $result->fetch_assoc()) {
+                $data[] = $row;
+            }
+        }
+        return $data;
+    }
 }
 class Profile{
     private $conn;

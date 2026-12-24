@@ -1,9 +1,26 @@
 <?php
 session_start();
 
-if(!isset($_SESSION['user'])){
+require_once '../config/Koneksi.php';
+require_once '../config/User.php';
+
+if(!isset($_SESSION['user']) && $_SESSION['role'] == 'admin'){
   header('location: ../index.php');
 };
+
+$user = $_SESSION['user'];
+
+$database = new Database();
+$conn = $database->getConnection();
+
+$pesanan = new Pesanan($conn);
+$keywordCari = trim($_GET['cari'] ?? '');
+$statusFilter = trim($_GET['status'] ?? '');
+$sortFilter = $_GET['sort'] ?? 'asc';
+$nextSort = ($sortFilter === 'asc') ? 'desc' : 'asc';
+
+$tampil = $pesanan->getAllPesanan($user['id_user'], $keywordCari, $statusFilter, $sortFilter);
+
 
 $nav = "Pesanan";
 ?>
@@ -24,31 +41,32 @@ $nav = "Pesanan";
       <main class="main-content p-5">
         <div class="d-flex justify-content-between align-items-center">
           <h1 class="m-0 fw-bold">Pesanan</h1>
-          <span class="text-muted small">Halo, Username</span>
+          <span class="text-muted small">Halo, <?= $user['username']; ?></span>
         </div>
 
         <div class="d-flex justify-content-between align-items-center my-4">
           <div class="status">
-            <a href="" class="active">Semua</a>
-            <a href="">Diproses</a>
-            <a href="">Dipinjam</a>
-            <a href="">Selesai</a>
-            <a href="">Terlambat</a>
+            <a href="order.php" class="<?= ($statusFilter == '') ? 'active' : ''; ?>">Semua</a>
+            <a href="?status=Menunggu konfirmasi" class="<?= ($statusFilter == 'Menunggu konfirmasi') ? 'active' : ''; ?>">Diproses</a>
+            <a href="?status=Dipinjam" class="<?= ($statusFilter == 'Dipinjam') ? 'active' : ''; ?>">Dipinjam</a>
+            <a href="?status=Selesai" class="<?= ($statusFilter == 'Selesai') ? 'active' : ''; ?>">Selesai</a>
+            <a href="?status=Terlambat" class="<?= ($statusFilter == 'Terlambat') ? 'active' : ''; ?>">Terlambat</a>
           </div>
           <div class="fitur d-flex gap-4">
             <form
-              method=""
+              method="get"
               class="search position-relative"
               style="width: 300px"
             >
-              <input type="text" />
+              <input type="text" name="cari" placeholder="Cari produk..." value="<?= htmlspecialchars($keywordCari); ?>" />
               <button type="submit">
                 <i class="bi bi-search"></i>
               </button>
             </form>
-            <button class="filter d-flex gap-1">
-              <i class="bi bi-funnel-fill"></i>FILTER
-            </button>
+            <a href="?sort=<?= $nextSort; ?>" class="filter text-decoration-none d-flex gap-1">
+              <i class="bi bi-funnel-fill"></i>
+              SORT (<?= ($sortFilter === 'desc') ? 'Z-A' : 'A-Z'; ?>)
+            </a>
           </div>
         </div>
 
@@ -59,24 +77,47 @@ $nav = "Pesanan";
                 <thead>
                   <tr>
                     <th>No</th>
+                    <th>Foto</th>
                     <th>Nama Barang</th>
                     <th>Tanggal Sewa</th>
                     <th>Tanggal Kembali</th>
                     <th>Tanggal Dikembalikan</th>
-                    <th>Total Harga</th>
+                    <th>Harga</th>
                     <th>Status</th>
+                    <?php if ($statusFilter == 'Terlambat') { ?>
+                        <th>Denda</th>
+                    <?php } ?>
                   </tr>
                 </thead>
                 <tbody>
+                  <?php if(!empty($tampil)){ 
+                    $no = 1;
+                    foreach($tampil as $data){  ?>
                   <tr>
-                    <td>1</td>
-                    <td>Tas</td>
-                    <td>04 Desember 2026</td>
-                    <td>07 Desember 2026</td>
-                    <td>09 Desember 2026</td>
-                    <td>Rp. 125.000</td>
-                    <td>Menunggu Konfirmasi</td>
+                    <td><?= $no++ ?></td>
+                    <td>
+                      <img
+                        src="../assets/img/<?= $data['foto']; ?>"
+                        alt="<?= htmlspecialchars($data['foto']); ?>"
+                        width="50"
+                        height="50"
+                        class="rounded rounded-2 object-fit-cover"
+                      />
+                    </td>
+                    <td><?= $data['nama'] ?></td>
+                    <td><?= $data['tgl_sewa'] ?></td>
+                    <td><?= $data['tgl_kembali'] ?></td>
+                    <td><?= $data['tgl_dikembalikan'] ?? '-' ?></td>
+                    <td>Rp. <?= $data['harga'] ?></td>
+                    <td><?= $data['status_pesanan'] ?></td>
+                    <?php if ($statusFilter == 'Terlambat') { ?>
+                        <td>Rp. <?= $data['denda'] ?></td>
+                    <?php } ?>
                   </tr>
+                    <?php } ?>
+                  <?php } else { ?>
+                    <tr><td colspan='<?= ($statusFilter == 'Terlambat') ? 9 : 8; ?>' class='text-center'>Tidak ada data</td></tr>
+                  <?php } ?>
                 </tbody>
               </table>
             </div>
@@ -85,6 +126,7 @@ $nav = "Pesanan";
       </main>
     </div>
 
+    <?php include "../components/footer.php"; ?>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
