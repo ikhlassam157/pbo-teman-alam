@@ -8,9 +8,43 @@ class Produk {
         $this->conn = $dbConnection;
     }
     
-    public function getAll() {
-        return $this->conn->query("SELECT * FROM produk WHERE status=1");
+    public function getKategoriList() {
+        return ['Tas', 'Sepatu', 'Jaket', 'Tenda', 'Peralatan Masak'];
+    }
+
+    public function getStatus() {
+        return [0, 1];
+    }
+
+    public function getAll($sort ='asc', $keyword = '', $kategori = '') {
+        $sql = "SELECT * FROM produk WHERE status=1";
+
+        if (!empty($kategori)) {
+            $kategoriSafe = $this->conn->real_escape_string($kategori);
+            $sql .= " AND (kategori LIKE '%$kategoriSafe%')";
+            }
+            
+        if (!empty($keyword)) {
+            $keywordSafe = $this->conn->real_escape_string($keyword);
+            $sql .= " AND (nama LIKE '%$keywordSafe%')";
+            }
+
+        if ($sort === 'desc') {
+            $sql .= " ORDER BY id_produk DESC";
+        } else {
+            $sql .= " ORDER BY id_produk ASC";
         }
+
+        $result = $this->conn->query($sql);
+        $data = [];
+        if ($result && $result->num_rows > 0) {
+            while ($row = $result->fetch_assoc()) {
+                $data[] = $row;
+            }
+        }
+        return $data;
+    }
+
 }
 class Pesanan{
     private $conn;
@@ -41,6 +75,7 @@ class Pesanan{
         } else {
             $sql .= " ORDER BY produk.nama ASC";
         }
+
         $result = $this->conn->query($sql);
         $data = [];
         if ($result && $result->num_rows > 0) {
