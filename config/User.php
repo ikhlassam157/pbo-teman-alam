@@ -1,13 +1,7 @@
 <?php
 require_once "Koneksi.php";
+class Produk extends Koneksi{
 
-class Produk {
-    private $conn;
-
-    public function __construct($dbConnection) {
-        $this->conn = $dbConnection;
-    }
-    
     public function getKategoriList() {
         return ['Tas', 'Sepatu', 'Jaket', 'Tenda', 'Peralatan Masak'];
     }
@@ -46,13 +40,7 @@ class Produk {
     }
 
 }
-class Pesanan{
-    private $conn;
-
-    public function __construct($dbConnection) {
-        $this->conn = $dbConnection;
-    }
-
+class Pesanan extends Koneksi{
     public function getAllPesanan($user, $keyword = '', $status = '', $sort = 'asc') {
         $sql = "SELECT *, pesanan.status as status_pesanan FROM detail_pesanan
                 INNER JOIN pesanan on detail_pesanan.id_pesanan = pesanan.id_pesanan
@@ -85,14 +73,24 @@ class Pesanan{
         }
         return $data;
     }
-}
-class Profile{
-    private $conn;
 
-    public function __construct($dbConnection) {
-        $this->conn = $dbConnection;
+    public function getTotalPesanan($user){
+        $result = $this->conn->query("SELECT COUNT(status) as total FROM pesanan WHERE id_user=$user");
+        $row = $result->fetch_assoc();
+        return $row['total'] ?? 0;
     }
-
+    public function getPesananAktif($user){
+        $result = $this->conn->query("SELECT COUNT(status) as total FROM pesanan WHERE (status='menunggu konfirmasi' OR status='dipinjam') AND id_user=$user");
+        $row = $result->fetch_assoc();
+        return $row['total'] ?? 0;
+    }
+    public function getPesananSelesai($user){
+        $result = $this->conn->query("SELECT COUNT(status) as total FROM pesanan WHERE (status='selesai' OR status='terlambat') AND id_user=$user");
+        $row = $result->fetch_assoc();
+        return $row['total'] ?? 0;
+    }
+}
+class Profile extends Koneksi{
     public function updateProfile($nama, $telp, $alamat, $username, $email, $password, $id_user) {
         $queryUpdate = $this->conn->query("UPDATE user SET nama_lengkap='$nama', no_hp='$telp', alamat='$alamat', 
                                     username='$username', email='$email', password='$password' 

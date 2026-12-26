@@ -14,7 +14,7 @@
         <div class="user" style="font-size: 15px">
             <div class="login">
                 <a href="
-                    <?= (isset($_SESSION['user']) ?  './user/order.php' : './auth/login.php') ?>">
+                    <?= (isset($_SESSION['user']) ?  './sections/dashboard.php' : './auth/login.php') ?>">
                     <i class="bi bi-person-fill"></i>
                 </a>
             </div>

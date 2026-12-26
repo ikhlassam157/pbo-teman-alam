@@ -21,4 +21,12 @@ class Database {
         return $this->conn;
     }
 }
+
+class Koneksi{
+    protected $conn;
+
+    public function __construct($dbConnection) {
+        $this->conn = $dbConnection;
+    }
+}
 ?>
